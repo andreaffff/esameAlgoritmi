@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include "esercizi.h"
+
+int main() {
+    int scelta;
+    
+    printf("=== Laboratorio Algoritmi ===\n");
+    printf("1. Ripasso Puntatori/Struct\n");
+    printf("2. Test Ricerca Binaria\n");
+    printf("0. Esci\n");
+    printf("Scelta: ");
+    scanf("%d", &scelta);
+
+    switch(scelta) {
+        case 1:
+            ripasso_puntatori();
+            break;
+        case 2: {
+            int dati[] = {10, 20, 30, 40, 50}; // Array deve essere ordinato!
+            int cercato = 30;
+            int ris = ricerca_binaria(dati, 5, cercato);
+            if(ris != -1) printf("Elemento %d trovato all'indice %d\n", cercato, ris);
+            else printf("Elemento non trovato\n");
+            break;
+        }
+        case 0: return 0;
+        default: printf("Scelta non valida\n");
+    }
+    return 0;
+}
