@@ -7,7 +7,8 @@ int main() {
     printf("=== Laboratorio Algoritmi ===\n");
     printf("1. Ripasso Puntatori/Struct\n");
     printf("2. Test Ricerca Binaria\n");
-    printf("0. Esci\n");
+    printf("3. Programmazione Dinamica (Fibonacci)\n");
+    printf("0. Esci\n");;
     printf("Scelta: ");
     scanf("%d", &scelta);
 
@@ -23,6 +24,9 @@ int main() {
             else printf("Elemento non trovato\n");
             break;
         }
+        case 3:
+            programmazioneDinamica();
+            break;
         case 0: return 0;
         default: printf("Scelta non valida\n");
     }

@@ -21,6 +21,20 @@ int ricerca_binaria(int arr[], int n, int x) {
         if (arr[medio] == x) return medio; // Trovato!
         if (arr[medio] < x) inizio = medio + 1;
         else fine = medio - 1;
+        if (fine < inizio) break; // Condizione di uscita se non trovato
     }
     return -1; // Non trovato
+}
+
+void programmazioneDinamica() {
+    // Esempio: Fibonacci con programmazione dinamica
+    int n = 10; // Calcolare il 10° numero di Fibonacci
+    int fib[n + 1];
+    fib[0] = 0;     
+    fib[1] = 1;
+    for (int i = 2; i <= n; i++) {
+        fib[i] = fib[i - 1] + fib[i - 2];
+    }
+    printf("\nIl %d° numero di Fibonacci è: %d\n", n, fib[n]);  
+
 }
