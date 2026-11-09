@@ -21,7 +21,7 @@ int ricerca_binaria(int arr[], int n, int x) {
         if (arr[medio] == x) return medio; // Trovato!
         if (arr[medio] < x) inizio = medio + 1;
         else fine = medio - 1;
-        if (fine < inizio) break; // Condizione di uscita se non trovato
+        if (fine  < inizio) break; // Condizione di uscita se non trovato
     }
     return -1; // Non trovato
 }
@@ -38,3 +38,21 @@ void programmazioneDinamica() {
     printf("\nIl %d° numero di Fibonacci è: %d\n", n, fib[n]);  
 
 }
+
+
+int simulazioneEs1Ricorsione(int A[], int n, int x){
+    //caso base array vuoto restituisco 0
+    if(A[0] == NULL){
+        return 0;
+    }
+
+    /*CHIAMATA RICORSIVA:
+        PARTENDO DAL PRIMO ELEMENTO CONTROLLO CHE L ELEMENTO SIA UGUALE AD X
+        NEL CASO IN CUI È UGUALE RESTITUISCO 1 ALTRIMENTI 0 IN QUESTO MODO + 
+        LA CHIAMATA SUCCESSIVA IN MODO TALE DA INCREMENTARE IL CONTEGGIO AD OGNI CHIAMATA Ù
+        EFFETTUATA
+        A LIVELLO DI di complessità avremmo un O(n) in quanto ogni elemento dell'array viene visitato una volta sola
+    */
+    return ((A[0] == x) ? 1 : 0) + simulazioneEs1Ricorsione(A + 1, n - 1, x);
+}
+

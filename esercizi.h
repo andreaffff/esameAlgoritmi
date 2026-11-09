@@ -12,5 +12,6 @@ void ripasso_puntatori();
 int ricerca_binaria(int arr[], int n, int x);
 void stampa_studente(Studente *s);
 void programmazioneDinamica();
+int simulazioneEs1Ricorsione(int A[], int n, int x);
 
 #endif

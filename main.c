@@ -8,7 +8,8 @@ int main() {
     printf("1. Ripasso Puntatori/Struct\n");
     printf("2. Test Ricerca Binaria\n");
     printf("3. Programmazione Dinamica (Fibonacci)\n");
-    printf("0. Esci\n");;
+    printf("4. Simulazione Ricorsione\n");
+    printf("0. Esci\n");
     printf("Scelta: ");
     scanf("%d", &scelta);
 
@@ -27,6 +28,14 @@ int main() {
         case 3:
             programmazioneDinamica();
             break;
+        case 4: {
+            int A[] = {2,2,2,2,2,2,1};
+            int x = 2;
+            int n = sizeof(A) / sizeof(A[0]);
+            int count = simulazioneEs1Ricorsione(A, n, x);
+            printf("Numero di occorrenze di %d: %d\n", x, count);
+            break;
+        }
         case 0: return 0;
         default: printf("Scelta non valida\n");
     }
