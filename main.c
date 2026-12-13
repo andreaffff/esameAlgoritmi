@@ -9,6 +9,7 @@ int main() {
     printf("2. Test Ricerca Binaria\n");
     printf("3. Programmazione Dinamica (Fibonacci)\n");
     printf("4. Simulazione Ricorsione\n");
+    printf("5. Somma Non Sequenziale\n");
     printf("0. Esci\n");
     printf("Scelta: ");
     scanf("%d", &scelta);
@@ -34,6 +35,13 @@ int main() {
             int n = sizeof(A) / sizeof(A[0]);
             int count = simulazioneEs1Ricorsione(A, n, x);
             printf("Numero di occorrenze di %d: %d\n", x, count);
+            break;
+        }
+        case 5: {
+            int arr[] = {3, 2, 7, 10, 12, 7};
+            int n = sizeof(arr) / sizeof(arr[0]);
+            int somma = sommaNonSequenziale(arr, n);
+            printf("Somma non sequenziale: %d\n", somma);
             break;
         }
         case 0: return 0;

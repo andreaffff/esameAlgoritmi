@@ -56,3 +56,37 @@ int simulazioneEs1Ricorsione(int A[], int n, int x){
     return ((A[0] == x) ? 1 : 0) + simulazioneEs1Ricorsione(A + 1, n - 1, x);
 }
 
+int sommaNonSequenziale(int arr[], int n) {
+    // Caso base: array vuoto
+    if (n == 0)
+        return 0;
+
+    // Caso base: un solo elemento
+    if (n == 1)
+        return arr[0];
+
+    // Creazione della tabella DP
+    int dp[n];
+
+    // Inizializzazione dei casi base
+    dp[0] = arr[0];
+
+    dp[1] = (arr[0] > arr[1]) ? arr[0] : arr[1];
+
+    // Calcolo progressivo dei sottoproblemi
+    for (int i = 2; i < n; i++) {
+
+        // Caso A: seleziono l'elemento corrente
+        int prendo = arr[i] + dp[i - 2];
+
+        // Caso B: non seleziono l'elemento corrente
+        int nonPrendo = dp[i - 1];
+
+        // Memorizzo la soluzione migliore
+        dp[i] = (prendo > nonPrendo) ? prendo : nonPrendo;
+    }
+
+    // Restituisco la soluzione del problema completo
+    return dp[n - 1];
+}
+
