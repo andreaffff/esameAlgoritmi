@@ -93,6 +93,10 @@ int sommaNonSequenziale(int arr[], int n) {
 
 int knapsack(int W, int wt[], int val[], int n) {
 
+    /*
+    creazione della tabella con una riga e una colonna in più 
+    per gestire i casi base (peso 0 o nessun oggetto)
+    */
     int K[n + 1][W + 1];
 
     for (int i = 0; i <= n; i++) {
@@ -107,7 +111,10 @@ int knapsack(int W, int wt[], int val[], int n) {
                              K[i - 1][w - wt[i - 1]];
 
                 int nonPrendo = K[i - 1][w];
-
+                /*
+                controllo se l'oggetto corrente può entrare nello zaino
+                 e confronto il valore massimo tra prendere o non prendere l'oggetto
+                */
                 K[i][w] = (prendo > nonPrendo) ?
                            prendo : nonPrendo;
             }
