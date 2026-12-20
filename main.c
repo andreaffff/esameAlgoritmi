@@ -10,6 +10,7 @@ int main() {
     printf("3. Programmazione Dinamica (Fibonacci)\n");
     printf("4. Simulazione Ricorsione\n");
     printf("5. Somma Non Sequenziale\n");
+    printf("6. Knapsack Problem\n");
     printf("0. Esci\n");
     printf("Scelta: ");
     scanf("%d", &scelta);
@@ -42,6 +43,15 @@ int main() {
             int n = sizeof(arr) / sizeof(arr[0]);
             int somma = sommaNonSequenziale(arr, n);
             printf("Somma non sequenziale: %d\n", somma);
+            break;
+        }
+        case 6: {
+            int val[] = {60, 100, 120};
+            int wt[] = {10, 20, 30};
+            int W = 50;
+            int n = sizeof(val) / sizeof(val[0]);
+            int maxVal = knapsack(W, wt, val, n);
+            printf("Valore massimo ottenibile: %d\n", maxVal);
             break;
         }
         case 0: return 0;

@@ -21,5 +21,6 @@ void programmazioneDinamica();
 int simulazioneEs1Ricorsione(int A[], int n, int x);
 int ricercaBST(Node *root, int x);
 int sommaNonSequenziale(int arr[], int n);
+int knapsack(int W, int wt[], int val[], int n);
 
 #endif
